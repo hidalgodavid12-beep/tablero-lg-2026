@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tablero LG 2026</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Lidergas</p>
+        <h1>Tablero LG 2026</h1>
+      </div>
+      <div class="source" id="sourceInfo"></div>
+    </header>
+
+    <main>
+      <section class="filters" aria-label="Filtros">
+        <label>
+          Mes
+          <select id="monthFilter"></select>
+        </label>
+        <label>
+          Rubro
+          <select id="categoryFilter"></select>
+        </label>
+        <label>
+          Vista
+          <select id="summaryMode">
+            <option value="summary">Sin energía</option>
+            <option value="summaryWithEnergy">Con energía</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel askPanel">
+        <div class="panelHeader">
+          <div>
+            <h2>Consulta rápida</h2>
+            <p>Pedí movimientos de precio por mes, por ejemplo: venta y compra en marzo.</p>
+          </div>
+        </div>
+        <div class="askBox">
+          <input id="quickQuestion" type="search" placeholder="Ej: movimientos de precio de venta y compra por producto en marzo" />
+          <button id="quickAskButton" type="button">Consultar</button>
+        </div>
+        <div id="quickAnswer" class="quickAnswer"></div>
+      </section>
+
+      <section class="kpis" id="kpiGrid"></section>
+
+      <section class="insightGrid">
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2>Mismo mes año pasado</h2>
+              <p>Diferencia 2026 contra 2025 para el mes elegido.</p>
+            </div>
+          </div>
+          <div id="yearCompare" class="comparisonRows"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2>Suba precio venta</h2>
+              <p>Suba $ por Tn tomada de cada hoja mensual.</p>
+            </div>
+          </div>
+          <div id="priceMoves" class="comparisonRows"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2>Suba precio compra</h2>
+              <p>PPE: precio paridad de exportación de GLP.</p>
+            </div>
+          </div>
+          <div id="purchaseMoves" class="comparisonRows"></div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="panel wide">
+          <div class="panelHeader">
+            <div>
+              <h2>Comparación mensual</h2>
+              <p>Variación porcentual de volumen 2026 contra el mismo mes de 2025.</p>
+            </div>
+          </div>
+          <canvas id="summaryChart" height="270"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2>Mix del período</h2>
+              <p>Participación por producto según el filtro activo.</p>
+            </div>
+          </div>
+          <canvas id="mixChart" height="270"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panelHeader">
+            <div>
+              <h2>Contribución marginal</h2>
+              <p>Valores disponibles de 2026.</p>
+            </div>
+          </div>
+          <div id="marginList" class="metricList"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
